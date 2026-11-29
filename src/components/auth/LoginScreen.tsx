@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { clearAuthError, loginRequest, verifyLoginRequest } from "../../Redux/reducers/authenticationReducer";
 import { useAppDispatch, useAppSelector } from "../../Redux/hooks";
-import { Button, OtpField, PasswordField, TextField } from "../form-items";
+import { Button, CheckboxField, OtpField, PasswordField, TextField } from "../form-items";
 import { PageHeading, Steps } from "../ui";
 import { AuthShell } from "./AuthShell";
 
@@ -17,6 +17,7 @@ export function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
+  const [rememberDevice, setRememberDevice] = useState(false);
   const [localError, setLocalError] = useState("");
 
   useEffect(() => {
@@ -32,6 +33,10 @@ export function LoginScreen() {
 
     if (step === 1) {
       const result = await dispatch(loginRequest({ email, password }));
+      if (loginRequest.fulfilled.match(result) && result.payload.login) {
+        navigate("/");
+        return;
+      }
       if (loginRequest.fulfilled.match(result) && result.payload.isOtpSent) {
         setCode("");
         setStep(2);
@@ -48,7 +53,7 @@ export function LoginScreen() {
       return;
     }
 
-    const result = await dispatch(verifyLoginRequest({ email, code }));
+    const result = await dispatch(verifyLoginRequest({ email, code, rememberDevice }));
     if (verifyLoginRequest.fulfilled.match(result)) {
       navigate("/");
     }
@@ -93,6 +98,10 @@ export function LoginScreen() {
           ) : (
             <>
               <OtpField label="Verification code" value={code} error={error} onChange={setCode} />
+              <div className="remember-device">
+                <CheckboxField label="Remember this device for 30 days" checked={rememberDevice} onChange={setRememberDevice} />
+                <p>Skip the code when you sign in here. You'll still need your password. Only tick this on a device you own.</p>
+              </div>
               <div className="form-links">
                 <Button variant="ghost" loading={loading} onClick={resend}>
                   Resend code

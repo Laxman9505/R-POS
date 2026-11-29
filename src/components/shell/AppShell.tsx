@@ -7,6 +7,7 @@ import { usePermissions } from "../../hooks/usePermissions";
 import { ACCOUNT_STORAGE_KEY, accountSynced, loadAccountRequest, logout, readAccount } from "../../Redux/reducers/authenticationReducer";
 import { useAppDispatch, useAppSelector } from "../../Redux/hooks";
 import { NavIcon } from "./NavIcon";
+import { RememberedDevices } from "./RememberedDevices";
 import { ALL_MY_STORES, StoreSwitcher } from "./StoreSwitcher";
 import { WORKSPACE_NAV } from "./nav";
 import { useLocationAccess } from "../../hooks/useLocationAccess";
@@ -69,6 +70,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     setWorking(locationId);
   }
 
+  const [devicesOpen, setDevicesOpen] = useState(false);
+
   function signOut() {
     dispatch(logout());
     navigate("/login");
@@ -107,8 +110,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="side-foot">
           <StoreSwitcher locations={stores} value={working} onChange={chooseStore} />
           <div className="side-person">
-            <span aria-hidden="true">{mark(person)}</span>
-            <b title={person}>{person}</b>
+            <button type="button" className="side-person-open" title="Remembered devices" onClick={() => setDevicesOpen(true)}>
+              <span aria-hidden="true">{mark(person)}</span>
+              <b title={person}>{person}</b>
+            </button>
             <button type="button" className="side-signout" aria-label="Logout" title="Logout" onClick={signOut}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4" />
@@ -118,6 +123,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </aside>
+      <RememberedDevices open={devicesOpen} onClose={() => setDevicesOpen(false)} />
       <div className="workspace">
         <button className="menu-button" type="button" aria-expanded={open} aria-controls="workspace-nav" onClick={() => setOpen((value) => !value)}>
           Menu

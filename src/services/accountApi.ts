@@ -28,16 +28,27 @@ export type AccountIndustry = {
   capabilities: string[];
 };
 
-export type LoginOtpResult = {
-  isOtpSent: boolean;
-  email: string;
-  expiresInSeconds: number;
-};
-
 export type LoginResult = {
   accessToken: string;
   expiresInSeconds: number;
   account: Account;
+  deviceId: string | null;
+  deviceToken: string | null;
+};
+
+export type LoginOtpResult = {
+  isOtpSent: boolean;
+  email: string;
+  expiresInSeconds: number;
+  login: LoginResult | null;
+};
+
+export type TrustedDevice = {
+  id: string;
+  name: string;
+  createdAt: string;
+  lastUsedAt: string;
+  expiresAt: string;
 };
 
 export type RegisterEmailResult = {
@@ -76,12 +87,24 @@ export type RegisterRequest = {
   postcode: string;
 };
 
-export function login(email: string, password: string) {
-  return API.post<LoginOtpResult>("/account/login", { email, password }).then((response) => response.data);
+export function login(email: string, password: string, deviceToken: string | null) {
+  return API.post<LoginOtpResult>("/account/login", { email, password, deviceToken }).then((response) => response.data);
 }
 
-export function verifyLogin(email: string, code: string) {
-  return API.post<LoginResult>("/account/login/verify", { email, code }).then((response) => response.data);
+export function verifyLogin(email: string, code: string, rememberDevice: boolean, deviceName: string) {
+  return API.post<LoginResult>("/account/login/verify", { email, code, rememberDevice, deviceName }).then((response) => response.data);
+}
+
+export function listTrustedDevices() {
+  return API.get<TrustedDevice[]>("/account/devices").then((response) => response.data);
+}
+
+export function forgetTrustedDevice(id: string) {
+  return API.delete<{ id: string }>(`/account/devices/${id}`).then((response) => response.data);
+}
+
+export function forgetAllTrustedDevices() {
+  return API.delete("/account/devices").then((response) => response.data);
 }
 
 export function startRegistration(email: string) {

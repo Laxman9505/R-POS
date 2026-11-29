@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { readApiError } from "../../helpers/apiError";
 import { removeLocalStorage, setLocalStorage } from "../../helpers/frontendHelper";
+import { deviceName, forgetRememberedDevice, readRememberedDevice, saveRememberedDevice } from "../../helpers/rememberedDevice";
 import {
   completeRegistration,
   getAccount,
@@ -37,7 +38,12 @@ function saveSession(token: string, account: Account) {
 
 export const loginRequest = createAsyncThunk("authentication/login", async (request: { email: string; password: string }, { rejectWithValue }) => {
   try {
-    return await login(request.email, request.password);
+    const remembered = readRememberedDevice(request.email);
+    const result = await login(request.email, request.password, remembered?.token ?? null);
+    if (remembered && !result.login) {
+      forgetRememberedDevice(request.email);
+    }
+    return result;
   } catch (error) {
     return rejectWithValue(readApiError(error));
   }
@@ -45,9 +51,13 @@ export const loginRequest = createAsyncThunk("authentication/login", async (requ
 
 export const verifyLoginRequest = createAsyncThunk(
   "authentication/verifyLogin",
-  async (request: { email: string; code: string }, { rejectWithValue }) => {
+  async (request: { email: string; code: string; rememberDevice: boolean }, { rejectWithValue }) => {
     try {
-      return await verifyLogin(request.email, request.code);
+      const result = await verifyLogin(request.email, request.code, request.rememberDevice, deviceName());
+      if (result.deviceId && result.deviceToken) {
+        saveRememberedDevice(request.email, { id: result.deviceId, token: result.deviceToken });
+      }
+      return result;
     } catch (error) {
       return rejectWithValue(readApiError(error));
     }
@@ -155,8 +165,13 @@ const authenticationSlice = createSlice({
         state.loading = true;
         state.error = "";
       })
-      .addCase(loginRequest.fulfilled, (state) => {
+      .addCase(loginRequest.fulfilled, (state, action) => {
         state.loading = false;
+        if (action.payload.login) {
+          state.isLoggedIn = true;
+          state.account = action.payload.login.account;
+          saveSession(action.payload.login.accessToken, action.payload.login.account);
+        }
       })
       .addCase(loginRequest.rejected, (state, action) => {
         state.loading = false;
