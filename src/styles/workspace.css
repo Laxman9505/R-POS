@@ -3926,3 +3926,162 @@
   gap: 4px;
   min-width: 0;
 }
+
+.side-brand-switch {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.side-brand-switch:hover {
+  border-color: var(--color-border);
+}
+
+.side-brand-switch .side-business {
+  flex: 1;
+}
+
+.side-brand-chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--color-muted);
+}
+
+.superadmin-bar {
+  margin: 0 0 16px;
+}
+
+.business-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.business-pick {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.business-pick:hover:not(:disabled) {
+  border-color: var(--color-primary-line);
+  background: var(--color-surface-2);
+}
+
+.business-pick.is-current {
+  border-color: var(--color-primary-line);
+}
+
+.business-pick > span:first-child {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.business-pick strong {
+  color: var(--color-heading);
+}
+
+.platform-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.row-actions-inline {
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+
+.row-menu-button {
+  width: 36px;
+  height: 36px;
+}
+
+.row-menu-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.row-menu-button.is-open {
+  background: var(--color-surface-3);
+  color: var(--color-text);
+}
+
+.action-menu-list.row-menu-list {
+  position: fixed;
+  z-index: 60;
+  min-width: 180px;
+}
+
+.record-table tr.is-clickable {
+  cursor: pointer;
+}
+
+.record-table tr.is-clickable:hover td {
+  background: var(--color-surface-2);
+}
+
+.activity-table .pill {
+  margin-left: 6px;
+}
+
+.activity-change {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line);
+}
+
+.activity-change h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--color-heading);
+  font-size: 15px;
+}
+
+.activity-change h3 span {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.activity-value {
+  max-width: 280px;
+  overflow-wrap: anywhere;
+}
+
+.activity-payload {
+  margin: 0;
+  padding: 12px 14px;
+  max-height: 320px;
+  overflow: auto;
+  border-radius: var(--radius);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.activity-detail .detail-list .pill {
+  width: fit-content;
+}

@@ -135,6 +135,13 @@ function paths(name: string) {
           <path d="M8 15v-3M12 15V8M16 15v-5" />
         </>
       );
+    case "Platform":
+      return (
+        <>
+          <path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3Z" />
+          <path d="M9 12l2 2 4-4" />
+        </>
+      );
     default:
       return <circle cx="12" cy="12" r="3" />;
   }

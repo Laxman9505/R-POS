@@ -1,10 +1,13 @@
 import { API } from "../helpers/baseURL";
+import { listQuery, type ListFilter, type PagedResult } from "./listApi";
 
 export type Account = {
   userId: string;
   email: string;
   fullName: string;
-  businessId: string;
+  isSuperAdmin?: boolean;
+  canSwitchBusiness?: boolean;
+  businessId: string | null;
   businessName: string;
   locationId?: string | null;
   locationName?: string;
@@ -41,6 +44,18 @@ export type LoginOtpResult = {
   email: string;
   expiresInSeconds: number;
   login: LoginResult | null;
+};
+
+export type AccountBusiness = {
+  id: string;
+  name: string;
+  tradingName: string | null;
+  industryName: string;
+  status: string;
+  statusLabel: string;
+  isOwner: boolean;
+  roleName: string | null;
+  isCurrent: boolean;
 };
 
 export type TrustedDevice = {
@@ -137,4 +152,12 @@ export function resetPassword(resetToken: string, password: string) {
 
 export function getAccount() {
   return API.get<Account>("/account/me").then((response) => response.data);
+}
+
+export function listMyBusinesses(filter: ListFilter) {
+  return API.get<PagedResult<AccountBusiness>>(`/account/businesses?${listQuery(filter)}`).then((response) => response.data);
+}
+
+export function switchBusiness(businessId: string | null) {
+  return API.post<LoginResult>("/account/switch-business", { businessId }).then((response) => response.data);
 }

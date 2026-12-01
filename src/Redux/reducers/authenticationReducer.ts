@@ -10,6 +10,7 @@ import {
   verifyLogin,
   startPasswordReset,
   startRegistration,
+  switchBusiness,
   verifyPasswordReset,
   verifyRegistration,
   type Account,
@@ -123,6 +124,14 @@ export const resetPasswordRequest = createAsyncThunk(
     }
   },
 );
+
+export const switchBusinessRequest = createAsyncThunk("authentication/switchBusiness", async (businessId: string | null, { rejectWithValue }) => {
+  try {
+    return await switchBusiness(businessId);
+  } catch (error) {
+    return rejectWithValue(readApiError(error));
+  }
+});
 
 export const loadAccountRequest = createAsyncThunk("authentication/loadAccount", async (_, { rejectWithValue }) => {
   try {
@@ -262,6 +271,11 @@ const authenticationSlice = createSlice({
       .addCase(resetPasswordRequest.rejected, (state, action) => {
         state.loading = false;
         state.error = String(action.payload || "Something went wrong.");
+      })
+      .addCase(switchBusinessRequest.fulfilled, (state, action) => {
+        state.isLoggedIn = true;
+        state.account = action.payload.account;
+        saveSession(action.payload.accessToken, action.payload.account);
       })
       .addCase(loadAccountRequest.pending, (state) => {
         state.accountLoading = true;

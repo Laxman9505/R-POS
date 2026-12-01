@@ -61,6 +61,8 @@ const ReceiptTemplateEditor = lazy(() => import("./pages/devices/receipt-templat
 const StaffEditor = lazy(() => import("./pages/staffs/staff-editor.tsx"));
 const RoleEditor = lazy(() => import("./pages/staffs/role-editor.tsx"));
 const Reports = lazy(() => import("./pages/reports/index.tsx"));
+const Platform = lazy(() => import("./pages/platform/index.tsx"));
+const PlatformBusinessCase = lazy(() => import("./pages/platform/BusinessCase.tsx"));
 const Login = lazy(() => import("./pages/admin-auth/login.tsx"));
 const Register = lazy(() => import("./pages/admin-auth/register.tsx"));
 const ForgotPassword = lazy(() => import("./pages/admin-auth/forgot-password.tsx"));
@@ -945,6 +947,38 @@ function App() {
           element: (
             <Suspense fallback={<ScreenLoader label="Loading franchisee" />}>
               <FranchiseeEditor />
+            </Suspense>
+          ),
+        },
+        {
+          path: "/platform",
+          element: (
+            <Suspense fallback={<ScreenLoader label="Loading platform" />}>
+              <Platform />
+            </Suspense>
+          ),
+        },
+        {
+          path: "/platform/activity",
+          element: (
+            <Suspense fallback={<ScreenLoader label="Loading activity" />}>
+              <Platform />
+            </Suspense>
+          ),
+        },
+        {
+          path: "/platform/audit",
+          element: (
+            <Suspense fallback={<ScreenLoader label="Loading the audit" />}>
+              <Platform />
+            </Suspense>
+          ),
+        },
+        {
+          path: "/platform/businesses/:id",
+          element: (
+            <Suspense fallback={<ScreenLoader label="Loading business" />}>
+              <PlatformBusinessCase />
             </Suspense>
           ),
         },

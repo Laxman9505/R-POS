@@ -70,6 +70,7 @@ export const NAV_IDS = [
   "head-office",
   "settings",
   "reports",
+  "platform",
 ] as const;
 
 export type NavId = (typeof NAV_IDS)[number];
@@ -90,6 +91,7 @@ export const FEATURE_MAP = {
     "head-office": OPEN,
     settings: OPEN,
     reports: OPEN,
+    platform: OPEN,
   } satisfies Record<NavId, FeatureRule>,
 
   products: {

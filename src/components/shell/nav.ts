@@ -15,4 +15,5 @@ export const WORKSPACE_NAV = [
   { id: "head-office", to: "/head-office", label: "Head office", end: false, group: "Manage business", also: [], everyStore: true, permissions: ["head_office.view", "head_office.manage", "location_settings.view", "location_settings.manage"] },
   { id: "staffs", to: "/staffs", label: "Staff", end: false, group: "Manage business", also: [], permissions: ["user.view", "user.manage", "role.view", "role.manage"] },
   { id: "settings", to: "/settings", label: "Settings", end: false, group: "Manage business", also: ["/devices"], permissions: ["location_settings.view", "location_settings.manage"] },
-] as const satisfies ReadonlyArray<{ id: NavId; to: string; label: string; end: boolean; group: string | null; also: readonly string[]; permissions: readonly string[]; everyStore?: boolean }>;
+  { id: "platform", to: "/platform", label: "Platform", end: false, group: "POSApt", also: [], permissions: [], superAdmin: true },
+] as const satisfies ReadonlyArray<{ id: NavId; to: string; label: string; end: boolean; group: string | null; also: readonly string[]; permissions: readonly string[]; everyStore?: boolean; superAdmin?: boolean }>;
